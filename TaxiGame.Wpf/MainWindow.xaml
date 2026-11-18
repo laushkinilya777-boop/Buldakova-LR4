@@ -1,0 +1,22 @@
+<Window x:Class="TaxiGame.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ходилка «Такси»" Height="620" Width="1000"
+        Loaded="Window_Loaded" Closing="Window_Closing">
+    <DockPanel Margin="10">
+        <!-- Панель управления -->
+        <StackPanel DockPanel.Dock="Right" Width="250" Margin="10,0,0,0">
+            <TextBlock x:Name="TurnText" FontSize="18" FontWeight="Bold" TextWrapping="Wrap" />
+            <Button Content="Бросить кубик" FontSize="18" Padding="10" Margin="0,10" Click="Roll_Click" />
+            <TextBlock x:Name="MessageText" TextWrapping="Wrap" FontSize="14" MinHeight="80" />
+            <TextBlock Text="Игроки:" FontWeight="Bold" Margin="0,10,0,0" />
+            <ListBox x:Name="PlayersList" Height="100" />
+            <TextBlock Text="Новая игра — имена через запятую:" Margin="0,15,0,0" />
+            <TextBox x:Name="NamesBox" Text="Маша, Илья" Margin="0,3" />
+            <Button Content="Новая игра" Click="NewGame_Click" />
+        </StackPanel>
+
+        <!-- Игровое поле: 30 клеток, 6 в ряд -->
+        <UniformGrid x:Name="BoardGrid" Columns="6" />
+    </DockPanel>
+</Window>
